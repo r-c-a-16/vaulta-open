@@ -25,7 +25,7 @@
 - Optional `ALLOWED_ORIGINS` env var to restrict which sites can call your server.
 - HTML/SVG files are always served as downloads, never rendered from your server.
 
-> Live demo UI (no server included, bring your own): https://vaulta.ricardodz.workers.dev
+> Live demo UI (no server included, bring your own): https://vaulta-c1k.pages.dev/
 > Do not run two servers with the same `SESSION_STRING` at the same time.
 
 ## Features
