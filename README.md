@@ -8,14 +8,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-3b7cf4" alt="MIT">
-  <img src="https://img.shields.io/badge/python-3.10%2B-3b7cf4" alt="Python">
-  <img src="https://img.shields.io/badge/FastAPI-Telethon-3b7cf4" alt="FastAPI and Telethon">
-  <img src="https://img.shields.io/badge/UI-AR%20%C2%B7%20FR%20%C2%B7%20EN-3b7cf4" alt="Languages">
-  <img src="https://img.shields.io/badge/no%20database-no%20build%20step-1f9d55" alt="No database, no build step">
-</p>
-
-<p align="center">
   <b>Vaulta</b> turns your own Telegram account into a clean, private cloud drive.<br>
   A small Python server, one HTML file, and no shared backend: <b>you own the server, the password and the data.</b>
 </p>
@@ -24,34 +16,34 @@
   <img src="assets/screenshot-desktop.png" alt="Vaulta web interface" width="92%">
 </p>
 
-> 🔒 **This repository is code only.** There is no shared server and there are no keys. Everyone deploys their own copy with their own Telegram account.
+> **This repository is code only.** There is no shared server and there are no keys. Everyone deploys their own copy with their own Telegram account.
 >
 > The live demo above is just the web interface. It stores nothing and connects only to the server address **you** type in.
 
 ---
 
-## ✨ Features
+## Features
 
-| | |
+| Feature | What you get |
 |---|---|
-| 📁 **File manager** | Folders, search, sorting, grid and list views, multi-select, move, rename, delete |
-| ⬆️ **Uploads** | Drag and drop, whole-folder upload, progress queue, files up to 2 GB (4 GB with Telegram Premium) |
-| 👁️ **Preview** | Images, video (with seeking), audio and PDF, right in the browser |
-| 📊 **Storage card** | Used and remaining space, plus a live server status indicator with ping |
-| 🌍 **3 languages** | العربية (RTL), Français and English, auto-detected and switchable |
-| 🔐 **Private by design** | Your password goes only to your own server; short-lived media tokens; rate-limited login |
-| 🪶 **Tiny stack** | No database, no build step. Every file is a Telegram message, its name and folder live in the caption |
+| <img src="assets/icons/folder.svg" width="18" height="18" alt=""> **File manager** | Folders, search, sorting, grid and list views, multi-select, move, rename, delete |
+| <img src="assets/icons/upload.svg" width="18" height="18" alt=""> **Uploads** | Drag and drop, whole-folder upload, progress queue, files up to 2 GB (4 GB with Telegram Premium) |
+| <img src="assets/icons/eye.svg" width="18" height="18" alt=""> **Preview** | Images, video (with seeking), audio and PDF, right in the browser |
+| <img src="assets/icons/hard-drive.svg" width="18" height="18" alt=""> **Storage card** | Used and remaining space, plus a live server status indicator with ping |
+| <img src="assets/icons/languages.svg" width="18" height="18" alt=""> **3 languages** | العربية (RTL), Français and English, auto-detected and switchable |
+| <img src="assets/icons/lock.svg" width="18" height="18" alt=""> **Private by design** | Your password goes only to your own server; short-lived media tokens; rate-limited login |
+| <img src="assets/icons/feather.svg" width="18" height="18" alt=""> **Tiny stack** | No database, no build step. Every file is a Telegram message, its name and folder live in the caption |
 
 <p align="center">
   <img src="assets/languages.png" alt="Arabic, English and French interface" width="92%">
 </p>
 
-## 🧭 How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A["🖥️ Browser<br/>index.html"] -- "HTTPS + Bearer token" --> B["⚙️ Your server<br/>FastAPI + Telethon"]
-    B -- "MTProto" --> C["✈️ Telegram<br/>Saved Messages or a private channel"]
+    A["Browser<br/>index.html"] -- "HTTPS + Bearer token" --> B["Your server<br/>FastAPI + Telethon"]
+    B -- "MTProto" --> C["Telegram<br/>Saved Messages or a private channel"]
 ```
 
 The server signs in to your Telegram account with a `SESSION_STRING` and stores each file as a message in `STORAGE_CHAT`. The web interface talks to your server and is protected by the password you choose (`APP_PASSWORD`).
@@ -60,7 +52,7 @@ The server signs in to your Telegram account with a `SESSION_STRING` and stores 
   <img src="assets/mobile.png" alt="Mobile interface: sign in, grid view, list view" width="92%">
 </p>
 
-## 🚀 Quick start
+## Quick start
 
 You need: a Telegram account, a free [Render](https://render.com) account, and about 10 minutes.
 
@@ -76,7 +68,8 @@ python gen_session.py
 
 It asks for `API_ID`, `API_HASH`, your phone number, the login code and your two-step password if you have one, then prints your `SESSION_STRING`.
 
-> ⚠️ **The session string gives full access to your Telegram account.** Treat it like a password. Never publish it and never commit it to Git.
+> [!WARNING]
+> **The session string gives full access to your Telegram account.** Treat it like a password. Never publish it and never commit it to Git.
 
 **3. Deploy the server on Render**
 Fork this repo, then in Render choose **New > Blueprint** and pick your fork (it reads `render.yaml`). Or create a **Web Service** by hand:
@@ -94,12 +87,13 @@ Fork this repo, then in Render choose **New > Blueprint** and pick your fork (it
 | `ALLOWED_ORIGINS` | *Optional.* Comma-separated list of sites allowed to call your server |
 
 **4. Open the interface**
-Use the [live demo](https://vaulta-c1k.pages.dev), or your own Render address (the server also serves the interface). Enter your server URL and your password. That's it. ✅
+Use the [live demo](https://vaulta-c1k.pages.dev), or your own Render address (the server also serves the interface). Enter your server URL and your password. That's it.
 
-> 💤 On Render's free plan the server sleeps after about 15 minutes. The first request can take a minute, and the login screen tells you it is waking up.
+> [!NOTE]
+> On Render's free plan the server sleeps after about 15 minutes. The first request can take a minute, and the login screen tells you it is waking up.
 
 <details>
-<summary><b>💻 Run locally</b></summary>
+<summary><b>Run locally</b></summary>
 
 ```bash
 cp .env.example .env          # then fill in the values
@@ -112,12 +106,12 @@ Open http://localhost:8000
 </details>
 
 <details>
-<summary><b>🌐 Host the interface yourself</b></summary>
+<summary><b>Host the interface yourself</b></summary>
 
 `index.html` is a single static file. Upload it alone to Cloudflare Pages/Workers or GitHub Pages, then type your server URL on the login screen. Set `ALLOWED_ORIGINS` on your server to that site's address to lock things down.
 </details>
 
-## 🛡️ Security
+## Security
 
 - Use a long, unique `APP_PASSWORD`. Anyone who has it can open all your files.
 - Never commit `.env` or your `SESSION_STRING` (`.gitignore` already excludes `.env`).
@@ -131,7 +125,7 @@ Open http://localhost:8000
 
 Found a vulnerability? Please read [SECURITY.md](SECURITY.md).
 
-## 🧩 Project files
+## Project files
 
 | File | Purpose |
 |---|---|
@@ -143,36 +137,28 @@ Found a vulnerability? Please read [SECURITY.md](SECURITY.md).
 | `.env.example` | Template for local environment variables |
 | `assets/` | Images used in this README |
 
-## ⚙️ Customize
+## Customize
 
 Two constants at the top of the script in `index.html`:
 
 - `QUOTA`: the capacity shown in the storage card (default 1 TB). Telegram has no real limit, so this is display only.
 - `DEFAULT_API`: a server URL to prefill on the login screen (empty by default).
 
-Colors are CSS variables at the top of the stylesheet (`--ac` is the main accent). To add a language, copy one block of the `T` object in the script and translate it.
+Colors are CSS variables at the top of the stylesheet (`--ac` is the main accent). To add a language, copy one block of the `T` object in the script, translate it, and add the language to `LANGS`.
 
-## ⚠️ Known limitations
+## Known limitations
 
 - Large files pass through the server's temporary disk before reaching Telegram. Free plans may not have room for files near 2 GB.
 - Do not edit the JSON captions by hand in Telegram. They store each file's name and folder.
 - Heavy usage (terabytes) may get a Telegram account limited. **Keep a second copy of anything important.**
 - This project is for personal use and is not affiliated with or endorsed by Telegram. Please review Telegram's Terms of Service.
 
-## 🗺️ Roadmap
+## Contributing
 
-- [ ] Chunked uploads for files larger than 2 GB
-- [ ] Temporary share links
-- [ ] Trash and restore
-- [ ] Dark theme
-- [ ] More languages
+Pull requests are welcome. Keep it simple: no build step, no new dependencies unless needed, and test with your own server. To add a language, see [Customize](#customize).
 
-## 🤝 Contributing
+Never include real keys, session strings, passwords or server URLs in code, screenshots or issues.
 
-Contributions are welcome. Fork the repo, make your change, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the short guide.
-
-## 📄 License
+## License
 
 [MIT](LICENSE) © 2026 Ricardo
-
-<p align="center"><sub>Built with ☁️ by <a href="https://github.com/r-c-a-16">Ricardo</a> · Star ⭐ the repo if Vaulta is useful to you</sub></p>
