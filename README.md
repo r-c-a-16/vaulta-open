@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vaulta-c1k.pages.dev"><img src="https://img.shields.io/badge/live%20demo-open-3b7cf4?style=for-the-badge" alt="Live demo"></a>
+  <a href="https://r-c-a-16.github.io/vaulta-open/"><img src="https://img.shields.io/badge/live%20demo-open-3b7cf4?style=for-the-badge" alt="Live demo"></a>
   <a href="https://render.com/deploy?repo=https://github.com/r-c-a-16/vaulta-open"><img src="https://img.shields.io/badge/deploy%20to-Render-14202e?style=for-the-badge" alt="Deploy to Render"></a>
 </p>
 
@@ -87,7 +87,7 @@ Fork this repo, then in Render choose **New > Blueprint** and pick your fork (it
 | `ALLOWED_ORIGINS` | *Optional.* Comma-separated list of sites allowed to call your server |
 
 **4. Open the interface**
-Use the [live demo](https://vaulta-c1k.pages.dev), or your own Render address (the server also serves the interface). Enter your server URL and your password. That's it.
+Use the [live demo](https://r-c-a-16.github.io/vaulta-open/), or your own Render address (the server also serves the interface). Enter your server URL and your password. That's it.
 
 > [!NOTE]
 > On Render's free plan the server sleeps after about 15 minutes. The first request can take a minute, and the login screen tells you it is waking up.
